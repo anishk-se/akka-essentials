@@ -65,7 +65,7 @@ object ThreadingRecap extends App {
   val flatMapFuture = future.flatMap(value => Future(value + 2)) // Future(44)
   // if the predicate is not satisfied, the future will fail with NoSuchElementException
   // otherwise, return Future will be identical to the original future
-  val filterFuture = future.filter(_ % 2 == 0) // Future(42)
+  private val filterFuture = future.filter(_ % 2 == 0) // Future(42)
 
   // Since Future support map, flatMap, we can use for-comprehensions
   val aNonsenseFuture = for {
