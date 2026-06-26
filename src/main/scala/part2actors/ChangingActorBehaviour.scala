@@ -33,7 +33,16 @@ object ChangingActorBehaviour extends App {
     def receive: Receive = happyReceive
 
     private def happyReceive: Receive = {
-      // For next message sadReceive will be treated as receive method
+      /*
+       For next message sadReceive will be treated as receive method
+       explain: context.become(newHandler, true/false)
+        - true: fully replace the old message handler with a new message handler
+        - false: Instead of replacing old message handler, It will simply add new entry in to
+          message handler stack.
+        - when an actor needs to handle a message, it will pick the top handler from stack.
+        - If message handler stack is empty, then it will call the plain receive method.
+       context.unbecome() will be used to remove the handler from stack.
+       */
       case Food(VEGETABLE) => context.become(sadReceive)
       case ASK(_) => sender() ! KidAccept
     }
